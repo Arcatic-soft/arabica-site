@@ -9,19 +9,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-	<link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     
     <!-- Подключение стилей -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-     <header>
+    <header>
         <div class="header-container">
-            <!-- Логотип текстом со ссылкой на главную -->
+            <!-- Логотип -->
             <a href="index.html" class="logo-text">«Арабика» ☕️</a>
             
-            <nav>
+            <!-- Меню для компьютера (скроется на телефоне) -->
+            <nav class="desktop-nav">
                 <a href="#about">О нас</a>
                 <a href="#points">Кофе-точки</a>
                 <a href="#ingredients">Ингредиенты</a>
@@ -30,39 +31,43 @@
             
             <!-- Иконки мессенджеров -->
             <div class="socials">
-                <a href="https://max.ru/u/f9LHodD0cOL-JEYr1Wat8J1ti0XSOawlC8vxJkp3iJlLmjCFX9EjCbD-Jwo" target="_blank" class="social-icon" title="MAX">
-                    <img src="gallery/max.png" alt="MAX" onerror="this.style.display='none'; this.parentElement.innerHTML='MAX';">
-                </a>
                 <a href="https://t.me/ApKaTuK" target="_blank" class="social-icon" title="Telegram">
                     <img src="gallery/tg.png" alt="Telegram" onerror="this.style.display='none'; this.parentElement.innerHTML='TG';">
+                </a>
+                <a href="https://max.ru/u/f9LHodD0cOL-JEYr1Wat8J1ti0XSOawlC8vxJkp3iJlLmjCFX9EjCbD-Jwo" target="_blank" class="social-icon" title="MAX">
+                    <img src="gallery/max.png" alt="MAX" onerror="this.style.display='none'; this.parentElement.innerHTML='MAX';">
                 </a>
                 <a href="tel:+79622200666" class="social-icon" title="Позвонить">
                     <img src="gallery/phone.png" alt="Телефон" onerror="this.style.display='none'; this.parentElement.innerHTML='Тел';">
                 </a>
             </div>
+
+            <!-- Кнопка гамбургер (видна только на телефоне) -->
+            <button class="hamburger" id="hamburgerBtn">☰</button>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div class="mobile-nav" id="mobileNav">
+            <a href="#about">О нас</a>
+            <a href="#points">Кофе-точки</a>
+            <a href="#ingredients">Ингредиенты</a>
+            <a href="#contacts">Контакты</a>
         </div>
     </header>
 
     <main>
-   
-      <main>
-      
         <!-- 1. Главный баннер (Кешбэк 5%) -->
         <section class="container" id="cashback">
             <div class="card">
                 <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 14px; color: var(--accent-orange); margin-bottom: 15px; font-weight: 700;">Главная акция</p>
-                
-                <!-- Сделали заголовок h2 и уменьшили до 36px -->
                 <h2 style="font-size: 36px; margin-bottom: 30px;">Всем клиентам кешбэк&nbsp;5% 💳</h2>
                 
-                <!-- Ограничили картинку шириной 700px, чтобы она не была огромной -->
                 <div style="margin-bottom: 30px; text-align: center;">
                     <img src="gallery/cashback.jpg" alt="Кешбэк 5%" 
                          style="max-width: 700px; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.05);" 
                          onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=background:#F9F4EB;max-width:700px;margin:0 auto;height:300px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#8C6A3E;font-weight:600;border:2px dashed #ebdcc9;>[Фото: gallery/cashback.jpg]</div>';">
                 </div>
 
-                <!-- Убрали принудительные <br> и расширили контейнер для текста до 900px -->
                 <div style="max-width: 900px; margin: 0 auto; font-size: 1.05rem; text-align: center; line-height: 1.7;">
                     <p style="margin-bottom: 5px;">✨ Кешбэк активируется <b>автоматически</b> после первой покупки на бонусном счёте терминала.</p>
                     <p style="margin-bottom: 5px;">💰 Накопленные бонусные рубли отображаются на экране терминала сразу после оплаты.</p>
@@ -79,14 +84,10 @@
         <!-- 2. Блок Почему выбирают нас -->
         <section class="container" id="about">
             <div class="card">
-                <!-- Уменьшили нижний отступ у заголовка, чтобы подзаголовок был ближе -->
                 <h2 style="font-size: 36px; margin-bottom: 15px;">Почему выбирают нас</h2>
-                
-                <!-- Добавили подзаголовок -->
                 <p style="font-size: 1.25rem; color: #667; margin-bottom: 40px;">Берем топовые зерна, ставим премиальное оборудование и не жалеем сиропов.<br>Всё ради твоего идеального кофепития!</p>
                 
-                <div style="display: flex; flex-direction: column; gap: 30px; text-align: left;">
-                    
+                <div style="display: flex; flex-direction: column; gap: 30px; text-align: left; max-width: 850px; margin: 0 auto; padding: 0 20px;">
                     <div style="display: flex; align-items: flex-start; gap: 20px;">
                         <div style="font-size: 30px; color: var(--accent-orange);">✔️</div>
                         <div>
@@ -94,7 +95,6 @@
                             <p style="font-size: 1rem; color: #667;">Никакого растворимого суррогата! В твоем стаканчике только <b>100%&nbsp;арабика</b> правильной обжарки!</p>
                         </div>
                     </div>
-
                     <div style="display: flex; align-items: flex-start; gap: 20px;">
                         <div style="font-size: 30px; color: var(--accent-orange);">✔️</div>
                         <div>
@@ -102,7 +102,6 @@
                             <p style="font-size: 1rem; color: #667;">Нанятый профессиональный бариста выверил все рецепты до грамма. Плотная молочная пенка и насыщенный вкус в каждом стаканчике!</p>
                         </div>
                     </div>
-
                     <div style="display: flex; align-items: flex-start; gap: 20px;">
                         <div style="font-size: 30px; color: var(--accent-orange);">✔️</div>
                         <div>
@@ -110,12 +109,11 @@
                             <p style="font-size: 1rem; color: #667;">Мы постоянно ищем новые вкусы ингредиентов и сами каждый день пьем свой кофе. Стань нашим постоянным клиентом и возвращай <b>кешбэк&nbsp;5%</b> с каждого стаканчика!</p>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
 
-          <!-- 3. Блок Кофе-точки -->
+        <!-- 3. Блок Кофе-точки -->
         <section class="container" id="points">
             <div class="card">
                 <h2 style="font-size: 36px; margin-bottom: 15px;">Кофе-точки «Арабика» в Хабаровске</h2>
@@ -124,7 +122,6 @@
                 </p>
 
                 <div class="locations-grid">
-                    
                     <!-- Точка 1 -->
                     <div class="point-card">
                         <div class="point-img-wrap">
@@ -133,7 +130,7 @@
                         <p style="font-size: 14px; color: var(--accent-orange); font-weight: 700; text-transform: uppercase; margin-bottom: 5px;">Jofemar Bluetec G23</p>
                         <h3 style="font-size: 22px; margin-bottom: 5px; color: var(--text-main);">ТЦ «Дом Одежды»</h3>
                         <p style="font-size: 15px; margin-bottom: 5px;">📌 ул. Карла Маркса, 59 (цокольный этаж)</p>
-						<p style="font-size: 15px; margin-bottom: 5px;">⏰ Каждый день с 10:00 до 20:00 (вс до 19:00)</p>
+                        <p style="font-size: 15px; margin-bottom: 5px;">⏰ Каждый день с 10:00 до 20:00 (вс до 19:00)</p>
                         <p style="font-size: 14px; color: #667;"><i>🔥 Персоналу ТЦ – особые условия кешбэка!</i></p>
                     </div>
 
@@ -145,25 +142,23 @@
                         <p style="font-size: 14px; color: var(--accent-orange); font-weight: 700; text-transform: uppercase; margin-bottom: 5px;">Unicum NERO</p>
                         <h3 style="font-size: 22px; margin-bottom: 5px; color: var(--text-main);">Хабаровский техникум ГИИПП</h3>
                         <p style="font-size: 15px; margin-bottom: 5px;">📌 ул. Краснореченская, 45 (главный корпус)</p>
-						<p style="font-size: 15px; margin-bottom: 5px;">⏰ Пн - Сб с 07:00 до 20:00</p>
+                        <p style="font-size: 15px; margin-bottom: 5px;">⏰ Пн - Сб с 07:00 до 20:00</p>
                         <p style="font-size: 14px; color: #667;"><i>🔥 Работникам техникума – индивидуальный кешбэк!</i></p>
                     </div>
-
                 </div>
             </div>
         </section>
 
-           <!-- 4. Блок Ингредиенты -->
+        <!-- 4. Блок Ингредиенты -->
         <section class="container" id="ingredients">
             <div class="card">
                 <h2 style="font-size: 36px; margin-bottom: 15px;">Наши ингредиенты 🥛</h2>
                 <p style="font-size: 1.25rem; color: #667;">Закупаем только топовые продукты для каждого стаканчика</p>
 
                 <div class="ingredients-grid">
-                    
                     <div class="ingredient-card">
                         <div class="ingredient-img-wrap">
-                            <img src="gallery/coffee.jpg" alt="Зерно" ...>
+                            <img src="gallery/coffee.jpg" alt="Зерно" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=color:#8C6A3E;font-weight:600;padding:20px;display:block;>[Фото: coffee.jpg]</span>';">
                         </div>
                         <h3>Зерно 100% арабика ☕️</h3>
                         <p>Наш кофе – это проверенная классика от <a href="https://www.chicorich.ru/" target="_blank" style="color: var(--accent-orange); text-decoration: underline;">Rich&nbsp;D'Or</a>. Чистая арабика средней обжарки, тот самый мягкий сбалансированный вкус без лишней горечи и с шоколадным послевкусием.</p>
@@ -208,7 +203,6 @@
                         <h3>Премиальные топпинги 🍯</h3>
                         <p>Добавляй эксклюзивные сиропы и специи на свой вкус абсолютно <b>бесплатно</b>! Мы постоянно ищем редкие небанальные новинки для нашего сироп-бара!</p>
                     </div>
-
                 </div>
             </div>
         </section>
@@ -217,20 +211,31 @@
         <section class="container" id="contacts">
             <div class="card">
                 <h2 style="font-size: 36px; margin-bottom: 20px;">Контакты</h2>
-                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; text-align: left;">
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px; text-align: left;">
                     <div>
                         <p style="font-size: 1.25rem; margin-bottom: 10px;"><strong>ИП Павлов Е.А.</strong></p>
                         <p style="margin-bottom: 5px;">ИНН: 272113893359</p>
-						<p style="margin-bottom: 5px;">ОГРНИП: 326270000046261</p>
+                        <p style="margin-bottom: 5px;">ОГРНИП: 326270000046261</p>
                         <p style="margin-bottom: 5px;">Телефон: <a href="tel:+79622200666" style="color: var(--accent-orange); text-decoration: none; font-weight: bold;">+7 962 220-06-66</a></p>
                         <p style="margin-bottom: 5px;">Почта: <a href="mailto:coffee@arabica.su" style="color: var(--accent-orange); text-decoration: none;">coffee@arabica.su</a></p>
                         <p style="margin-top: 20px;">
                             <a href="https://max.ru/u/f9LHodD0cOL-JEYr1Wat8J1ti0XSOawlC8vxJkp3iJlLmjCFX9EjCbD-Jwo" class="btn" target="_blank" style="padding: 12px 25px;">Написать в MAX</a>
                         </p>
                     </div>
-                    <div style="background: #e8dccb; width: 300px; height: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #8C6A3E; font-weight: 600;">
-                        [Сюда вставим карту]
+                                        
+					                    <!-- КАРТА -->
+                    
+                    <!-- Версия для компьютера (с обрезкой рекламы) -->
+                    <div class="map-desktop-wrapper">
+                        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A2221e1c2d65c6cc36ff99d2b8e149de795969c8c76a7689993d8126c16ee8035&amp;source=constructor" width="1015" height="720" frameborder="0"></iframe>
                     </div>
+
+                    <!-- Версия для телефона (адаптивная) -->
+                    <div class="map-mobile-wrapper">
+                        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A2221e1c2d65c6cc36ff99d2b8e149de795969c8c76a7689993d8126c16ee8035&amp;source=constructor" width="100%" height="300" frameborder="0"></iframe>
+                    </div>
+					
+										
                 </div>
             </div>
         </section>
@@ -242,6 +247,29 @@
             <p><b>© 2026</b> · ИП Павлов Евгений Александрович · <a href="privacy.html" target="_blank">Политика&nbsp;конфиденциальности</a></p>
         </div>
     </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const hamburger = document.getElementById('hamburgerBtn');
+            const mobileNav = document.getElementById('mobileNav');
+            
+            hamburger.addEventListener('click', function() {
+                mobileNav.classList.toggle('active');
+                if(mobileNav.classList.contains('active')) {
+                    hamburger.innerHTML = '✕';
+                } else {
+                    hamburger.innerHTML = '☰';
+                }
+            });
+
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.remove('active');
+                    hamburger.innerHTML = '☰';
+                });
+            });
+        });
+    </script>
 
 </body>
 </html>
