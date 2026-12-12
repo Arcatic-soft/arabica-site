@@ -427,13 +427,9 @@ footer a:hover {
 }
 
 /* Для телефона: показываем адаптивный вариант */
-.map-mobile-wrapper {
-  display: none; /* По умолчанию (на ПК) скрыто */
-  width: 100%;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-  margin-top: 20px;
+.map-mobile-wrapper iframe {
+  display: block;
+  margin-top: -50px; /* Поднимаем карту вверх, чтобы спрятать рекламу снизу */
 }
 
 .map-mobile-wrapper iframe {
