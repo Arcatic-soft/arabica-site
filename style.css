@@ -375,6 +375,11 @@ footer a:hover {
     grid-template-columns: repeat(2, 1fr); 
   }
 
+  /* Увеличиваем картинки ингредиентов на телефоне */
+  .ingredient-img-wrap {
+    padding: 5px !important; /* Убираем белые поля внутри */
+  }
+
   footer {
     width: 100%;
   }
