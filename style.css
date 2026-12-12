@@ -279,7 +279,7 @@ footer a:hover {
    МОБИЛЬНАЯ ВЕРСИЯ (ТОЛЬКО ДЛЯ ТЕЛЕФОНОВ) 
    ========================================= */
 @media (max-width: 768px) {
-  
+
   /* 1. Шапка в одну строку */
   .header-container {
     width: 100%;
@@ -378,6 +378,18 @@ footer a:hover {
   footer {
     width: 100%;
   }
+
+  /* Текст в первом блоке (Кешбэк) на телефоне */
+  #cashback div[style*="font-size: 1.05rem"] {
+    font-size: 1rem !important; /* Уменьшили основной текст */
+    text-align: left; /* На телефоне текст лучше читается слева */
+  }
+  #cashback p[style*="font-size: 0.95rem"] {
+    font-size: 0.9rem !important; /* Уменьшили текст про контакты */
+    text-align: center; /* Контакты оставили по центру */
+  }
+
+
 }
 
 @media (min-width: 769px) {
