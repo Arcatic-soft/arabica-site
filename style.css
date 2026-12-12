@@ -427,13 +427,20 @@ footer a:hover {
 }
 
 /* Для телефона: показываем адаптивный вариант */
-.map-mobile-wrapper iframe {
-  display: block;
-  margin-top: -50px; /* Поднимаем карту вверх, чтобы спрятать рекламу снизу */
+.map-mobile-wrapper {
+  display: none; /* По умолчанию (на ПК) скрыто */
+  width: 100%;
+  height: 350px; /* Жестко задаем высоту окна на телефоне */
+  border-radius: 16px;
+  overflow: hidden; /* Обрезаем всё, что вылезает за края (рекламу) */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  margin-top: 20px;
+  position: relative;
 }
 
 .map-mobile-wrapper iframe {
   display: block;
+  margin-top: -50px; /* Поднимаем карту внутри окна */
 }
 
 /* --- Переключение карт для телефонов --- */
