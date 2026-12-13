@@ -40,9 +40,9 @@
         .staff-main {
             flex: 1;
             display: flex;
-            align-items: center;
+            align-items: flex-start; /* Прижимаем к верху вместо центра */
             justify-content: center;
-            padding: 40px 20px;
+            padding: 20px; /* Сделали отступ поменьше */
             position: relative;
             z-index: 10;
         }
@@ -153,7 +153,7 @@
             
             <!-- 2. Заголовок теперь СВЕРХУ картинки, с неразрывным пробелом -->
             <h2 style="font-size: 36px; margin-bottom: 20px; color: var(--text-heading);">
-                Активация <span style="color: var(--accent-orange); white-space: nowrap;">15%&nbsp;кешбэка</span>
+                Активация <span style="white-space: nowrap;"><span style="color: var(--accent-orange); font-weight: 800;">15%</span> кешбэка</span>
             </h2>
 
             <!-- 1. Картинка теперь ПОД заголовком -->

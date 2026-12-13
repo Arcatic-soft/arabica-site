@@ -2,14 +2,15 @@ document.addEventListener("DOMContentLoaded", function() {
     const form = document.getElementById('cashbackForm');
     const submitBtn = document.getElementById('submitBtn');
     const successMessage = document.getElementById('successMessage');
-    const consentCheckbox = document.getElementById('consent'); // Добавили проверку галочки
+    const consentCheckbox = document.getElementById('consent');
 
+    // Ссылка на вебхук n8n (пока заглушка)
     const WEBHOOK_URL = 'ТУТ_БУДЕТ_ССЫЛКА_НА_N8N'; 
 
     form.addEventListener('submit', function(e) {
         e.preventDefault(); 
 
-        // Проверка на галочку (на всякий случай, если браузер пропустит)
+        // Проверка галочки (без нее не отправится)
         if (!consentCheckbox.checked) {
             alert('Пожалуйста, подтвердите согласие на обработку персональных данных.');
             return;
@@ -18,6 +19,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const dateValue = document.getElementById('date').value;
         const timeValue = document.getElementById('time').value;
 
+        // Блокируем кнопку
         submitBtn.disabled = true;
         submitBtn.textContent = 'Отправка...';
 
@@ -27,15 +29,16 @@ document.addEventListener("DOMContentLoaded", function() {
             timestamp: new Date().toISOString()
         };
 
+        // Для теста, пока нет n8n
         if (WEBHOOK_URL === 'ТУТ_БУДЕТ_ССЫЛКА_НА_N8N') {
             setTimeout(() => {
                 form.style.display = 'none';
-                successMessage.style.display = 'block'; // Покажет "Данные отправлены"
+                successMessage.style.display = 'block';
             }, 500);
             return;
         }
 
-        // Отправка в n8n (оттуда уже полетит пуш в MAX)
+        // Отправка в n8n
         fetch(WEBHOOK_URL, {
             method: 'POST',
             headers: {
@@ -46,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function() {
         .then(response => {
             if (response.ok) {
                 form.style.display = 'none';
-                successMessage.style.display = 'block'; // "Данные отправлены"
+                successMessage.style.display = 'block';
             } else {
                 alert('Ошибка сервера. Попробуйте позже.');
                 submitBtn.disabled = false;
