@@ -363,6 +363,11 @@ footer a:hover {
     height: 32px;
   }
 
+  /* Убираем лишний отступ сверху на телефоне для формы */
+  .staff-main {
+    padding: 20px 10px !important;
+  }
+
   body {
     font-size: 15px; 
   }
