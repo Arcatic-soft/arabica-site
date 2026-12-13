@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const payload = {
             date: dateValue,
             time: timeValue,
-            app_ver: "YXJhYmljYTIwMjY=",
+            app_ver: "1.00.112b", // Наша "версия", которая работает как ключ доступа
             timestamp: new Date().toISOString()
         };
 
