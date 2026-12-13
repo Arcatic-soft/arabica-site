@@ -38,6 +38,8 @@ body::before {
   opacity: 0.05; /* Прозрачность (5-10%). Чтобы сделать ярче, поставь 0.1 */
   z-index: -1; /* Отправляем фон за текст */
   pointer-events: none; /* Чтобы фон не мешал нажимать на кнопки */
+  /* Добавляем для надежности на iOS */
+  will-change: transform; 
 }
 
 h1, h2, h3 {
@@ -47,7 +49,7 @@ h1, h2, h3 {
 
 /* --- Шапка сайта --- */
 header {
-  background-color: rgba(249, 244, 235, 0.8);
+  background-color: rgba(249, 244, 235, 0.6);
   backdrop-filter: blur(10px); 
   position: sticky;
   top: 0;
@@ -172,7 +174,8 @@ header nav a:hover {
 /* --- Подвал сайта --- */
 footer {
   width: 100%;              
-  background-color: #F9F4EB; 
+  background-color: rgba(249, 244, 235, 0.8); /* Та же прозрачность, что у шапки */
+  backdrop-filter: blur(10px); /* То же размытие, что у шапки */
   color: var(--text-main);  
   padding: 22px 20px;       
   text-align: center;
@@ -365,7 +368,7 @@ footer a:hover {
   }
 
   h1, h2 {
-    font-size: 26px !important; 
+    font-size: 28px !important; /* Увеличили до 28px */
     margin-bottom: 20px !important;
   }
 
