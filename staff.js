@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const consentCheckbox = document.getElementById('consent');
 
     // Ссылка на вебхук n8n (пока заглушка)
-    const WEBHOOK_URL = 'ТУТ_БУДЕТ_ССЫЛКА_НА_N8N'; 
+    const WEBHOOK_URL = 'https://ai-arcatic.ddns.net/webhook-test/arabica-bonus'; 
 
     form.addEventListener('submit', function(e) {
         e.preventDefault(); 
