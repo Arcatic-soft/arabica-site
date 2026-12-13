@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const payload = {
             date: dateValue,
             time: timeValue,
+            app_ver: "YXJhYmljYTIwMjY=",
             timestamp: new Date().toISOString()
         };
 
