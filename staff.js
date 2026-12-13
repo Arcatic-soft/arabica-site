@@ -4,13 +4,13 @@ document.addEventListener("DOMContentLoaded", function() {
     const successMessage = document.getElementById('successMessage');
     const consentCheckbox = document.getElementById('consent');
 
-    // Ссылка на вебхук n8n (пока заглушка)
-    const WEBHOOK_URL = 'https://ai-arcatic.ddns.net/webhook/arabica-bonus'; 
+    // Ссылка на наш PHP-скрипт на Fornex
+    const WEBHOOK_URL = 'https://api.arcatic.ru/Arabica/send_bonus.php';
 
     form.addEventListener('submit', function(e) {
         e.preventDefault(); 
 
-        // Проверка галочки (без нее не отправится)
+        // Проверка галочки
         if (!consentCheckbox.checked) {
             alert('Пожалуйста, подтвердите согласие на обработку персональных данных.');
             return;
@@ -23,23 +23,15 @@ document.addEventListener("DOMContentLoaded", function() {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Отправка...';
 
+        // Формируем данные для отправки
         const payload = {
             date: dateValue,
             time: timeValue,
-            app_ver: "1.00.112b", // Наша "версия", которая работает как ключ доступа
+            app_ver: "1.00.112b", // Наш секретный ключ
             timestamp: new Date().toISOString()
         };
 
-        // Для теста, пока нет n8n
-        if (WEBHOOK_URL === 'ТУТ_БУДЕТ_ССЫЛКА_НА_N8N') {
-            setTimeout(() => {
-                form.style.display = 'none';
-                successMessage.style.display = 'block';
-            }, 500);
-            return;
-        }
-
-        // Отправка в n8n
+        // Отправка на Fornex
         fetch(WEBHOOK_URL, {
             method: 'POST',
             headers: {
@@ -49,15 +41,18 @@ document.addEventListener("DOMContentLoaded", function() {
         })
         .then(response => {
             if (response.ok) {
+                // Успех
                 form.style.display = 'none';
                 successMessage.style.display = 'block';
             } else {
+                // Ошибка сервера (например, неверный токен в PHP)
                 alert('Ошибка сервера. Попробуйте позже.');
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Активировать';
             }
         })
         .catch(error => {
+            // Ошибка сети или CORS
             console.error('Ошибка:', error);
             alert('Ошибка отправки. Проверьте интернет.');
             submitBtn.disabled = false;
